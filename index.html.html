@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubrica Android Verdana</title>
+    <!-- Libreria FontAwesome per le icone della cornetta e di WhatsApp -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        /* Carattere Verdana applicato a tutta la pagina */
+        body { font-family: Verdana, Geneva, sans-serif; margin: 15px; background-color: #f0f4f8; color: #333; }
+        
+        /* Titolo principale in alto in grassetto (bold) */
+        h1 { text-align: center; color: #1a2530; font-size: 1.5rem; font-weight: bold; margin-bottom: 5px; }
+        
+        /* Box contatore contatti */
+        .contatore-box { text-align: center; font-size: 0.9rem; color: #555; margin-bottom: 15px; font-weight: bold; }
+        #numeroContatti { color: #007bff; }
+
+        /* Barra di ricerca rapida */
+        .contenitore-ricerca { position: relative; margin-bottom: 20px; max-width: 500px; margin-left: auto; margin-right: auto; }
+        .barra-ricerca { width: 100%; padding: 12px 40px 12px 15px; font-size: 0.95rem; border: 2px solid #cbd5e1; border-radius: 25px; box-sizing: border-box; font-family: inherit; outline: none; background-color: white; }
+        .barra-ricerca:focus { border-color: #007bff; box-shadow: 0 0 0 3px rgba(0,123,255,0.15); }
+        .icona-ricerca { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: #64748b; }
+
+        /* Lista schede contatti */
+        .lista-container { max-width: 500px; margin: 0 auto; }
+        .contatto { background: white; padding: 15px; margin-bottom: 12px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.04); border: 1px solid #e2e8f0; }
+        .nome { font-weight: bold; font-size: 1.05rem; display: block; margin-bottom: 12px; color: #1e293b; }
+        .azioni { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        
+        /* Pulsanti con icone affiancate al testo */
+        .btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 5px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 0.85rem; color: white; }
+        .btn i { font-size: 1.05rem; }
+        
+        .btn-tel { background-color: #007bff; }
+        .btn-tel:active { background-color: #0056b3; }
+        .btn-wa { background-color: #25d366; }
+        .btn-wa:active { background-color: #1ebd58; }
+    </style>
+</head>
+<body>
+
+    <h1>Contatti dei volontari</h1>
+    
+    <div class="contatore-box">
+        Contatti trovati: <span id="numeroContatti">0</span>
+    </div>
+
+    <div class="contenitore-ricerca">
+        <input type="text" id="inputRicerca" class="barra-ricerca" placeholder="Cerca un nome..." onkeyup="filtraContatti()">
+        <i class="fa-solid fa-magnifying-glass icona-ricerca"></i>
+    </div>
+
+    <div id="listaContatti" class="lista-container">
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Amen Maurizio</span>
+            <div class="azioni">
+                <a href="tel:+393208866195" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393208866195#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Amen Miriam</span>
+            <div class="azioni">
+                <a href="tel:+393407435649" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393407435649#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Cairoli Riccardo</span>
+            <div class="azioni">
+                <a href="tel:+393475429640" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393475429640#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Cairoli Sabrina</span>
+            <div class="azioni">
+                <a href="tel:+393471211053" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393471211053#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Caleffi Giuliano</span>
+            <div class="azioni">
+                <a href="tel:+393473224011" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393473224011#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Caleffi Nadia</span>
+            <div class="azioni">
+                <a href="tel:+393335203111" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393335203111#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Campesi Ottavia</span>
+            <div class="azioni">
+                <a href="tel:+393770881349" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393770881349#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Caocci Gabriele</span>
+            <div class="azioni">
+                <a href="tel:+393492505385" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393492505385#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Caocci Maria Pia</span>
+            <div class="azioni">
+                <a href="tel:+393478210345" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393478210345#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Caocci Veronica</span>
+            <div class="azioni">
+                <a href="tel:+393406213917" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393406213917#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Careddu Graziella</span>
+            <div class="azioni">
+                <a href="tel:+393284876189" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393284876189#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Careddu Pietro</span>
+            <div class="azioni">
+                <a href="tel:+393293224153" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393293224153#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Caria Antonio</span>
+            <div class="azioni">
+                <a href="tel:+393285615281" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393285615281#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Caria Monica</span>
+            <div class="azioni">
+                <a href="tel:+393477521521" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393477521521#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Carzedda Fernanda</span>
+            <div class="azioni">
+                <a href="tel:+393336333206" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393336333206#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Castagna Irene</span>
+            <div class="azioni">
+                <a href="tel:+393407715800" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393407715800#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Cavadini Katiuscia</span>
+            <div class="azioni">
+                <a href="tel:+393274271041" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393274271041#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Cavadini Vincenzo</span>
+            <div class="azioni">
+                <a href="tel:+393402745722" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393402745722#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Cefalì Antonino</span>
+            <div class="azioni">
+                <a href="tel:+393398725728" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393398725728#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Cefalì Norris</span>
+            <div class="azioni">
+                <a href="tel:+393289557189" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393289557189#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Centanni Fiorella</span>
+            <div class="azioni">
+                <a href="tel:+393334463397" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393334463397#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Centanni Giampiero</span>
+            <div class="azioni">
+                <a href="tel:+393926839968" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393926839968#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Corda Franco</span>
+            <div class="azioni">
+                <a href="tel:+393391314699" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393391314699#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Corda Maria Domenica</span>
+            <div class="azioni">
+                <a href="tel:+393486995353" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393486995353#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Cossu Roberto</span>
+            <div class="azioni">
+                <a href="tel:+393454332761" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393454332761#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Curreli Zdenka</span>
+            <div class="azioni">
+                <a href="tel:+393282966978" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393282966978#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">D’Amaro Anna Maria</span>
+            <div class="azioni">
+                <a href="tel:+393930156416" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393930156416#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">De Castelli Sandra</span>
+            <div class="azioni">
+                <a href="tel:+393339525499" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393339525499#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">De Castelli Stefano</span>
+            <div class="azioni">
+                <a href="tel:+393383604798" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393383604798#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Derosas Paola</span>
+            <div class="azioni">
+                <a href="tel:+393468465242" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393468465242#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Desini Emanuela</span>
+            <div class="azioni">
+                <a href="tel:+393923403928" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393923403928#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Desini Giada</span>
+            <div class="azioni">
+                <a href="tel:+393298881741" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393298881741#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Desini Roberto</span>
+            <div class="azioni">
+                <a href="tel:+393398988961" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393398988961#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Di Giuseppe Lorenzo</span>
+            <div class="azioni">
+                <a href="tel:+393388764660" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393388764660#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Favetta Giuliano</span>
+            <div class="azioni">
+                <a href="tel:+393356045951" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393356045951#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Favetta Patrizia</span>
+            <div class="azioni">
+                <a href="tel:+393338452170" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393338452170#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Fiordalisi Piera</span>
+            <div class="azioni">
+                <a href="tel:+393402274524" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393402274524#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Fornasieri Gaia</span>
+            <div class="azioni">
+                <a href="tel:+393475743996" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393475743996#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Fornasieri Marco</span>
+            <div class="azioni">
+                <a href="tel:+393495669200" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393495669200#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Galleano Corinna</span>
+            <div class="azioni">
+                <a href="tel:+393409715804" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393409715804#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Galleano Simone</span>
+            <div class="azioni">
+                <a href="tel:+393383544995" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393383544995#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Garau Tonino</span>
+            <div class="azioni">
+                <a href="tel:+393289623912" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393289623912#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Gaspari Gianfranco</span>
+            <div class="azioni">
+                <a href="tel:+393487114356" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393487114356#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Gaspari Patrizia</span>
+            <div class="azioni">
+                <a href="tel:+393474122623" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393474122623#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Geromino Angela</span>
+            <div class="azioni">
+                <a href="tel:+393462122250" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393462122250#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Goduto Rosaria</span>
+            <div class="azioni">
+                <a href="tel:+393495926109" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393495926109#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Ledda Gianfranco</span>
+            <div class="azioni">
+                <a href="tel:+393335766923" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393335766923#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Ledda Stefania</span>
+            <div class="azioni">
+                <a href="tel:+393899815682" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393899815682#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Mannu Mara</span>
+            <div class="azioni">
+                <a href="tel:+393922443837" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393922443837#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Marongiu Giusy</span>
+            <div class="azioni">
+                <a href="tel:+393383794608" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393383794608#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Marongiu Mario</span>
+            <div class="azioni">
+                <a href="tel:+393475013587" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393475013587#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Marrancone Damaride</span>
+            <div class="azioni">
+                <a href="tel:+393395099674" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393395099674#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Marrancone Romano</span>
+            <div class="azioni">
+                <a href="tel:+393498317678" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393498317678#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Mattiuzzo Antonella</span>
+            <div class="azioni">
+                <a href="tel:+393470875780" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393470875780#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Mattiuzzo Emanuele</span>
+            <div class="azioni">
+                <a href="tel:+393287466949" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393287466949#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Mazzili Fabio</span>
+            <div class="azioni">
+                <a href="tel:+393403487634" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393403487634#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Mazzili Maria</span>
+            <div class="azioni">
+                <a href="tel:+393483407612" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393483407612#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Mele Alexia</span>
+            <div class="azioni">
+                <a href="tel:+393470067120" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393470067120#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Mesiti Donatella</span>
+            <div class="azioni">
+                <a href="tel:+393397294221" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393397294221#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Mocci Patrizia</span>
+            <div class="azioni">
+                <a href="tel:+393284851404" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393284851404#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Mura Mariano</span>
+            <div class="azioni">
+                <a href="tel:+393703187445" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393703187445#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Mura Stefania</span>
+            <div class="azioni">
+                <a href="tel:+393898754927" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393898754927#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Murdica Rocco</span>
+            <div class="azioni">
+                <a href="tel:+393392875209" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393392875209#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Murdica Sabrina</span>
+            <div class="azioni">
+                <a href="tel:+393773822752" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393773822752#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Pacitti Daniele</span>
+            <div class="azioni">
+                <a href="tel:+393888711828" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393888711828#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Pacitti Viviana</span>
+            <div class="azioni">
+                <a href="tel:+393474739175" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393474739175#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Padre Davide</span>
+            <div class="azioni">
+                <a href="tel:+393924183286" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393924183286#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Pau Jessica</span>
+            <div class="azioni">
+                <a href="tel:+393491154501" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393491154501#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Pau Samuele</span>
+            <div class="azioni">
+                <a href="tel:+393316483808" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393316483808#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Pianzi Domenico</span>
+            <div class="azioni">
+                <a href="tel:+393486408075" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393486408075#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Pianzi Monica</span>
+            <div class="azioni">
+                <a href="tel:+393298549343" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393298549343#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Piga Giovanella</span>
+            <div class="azioni">
+                <a href="tel:+393471814890" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393471814890#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Pintus Daniela</span>
+            <div class="azioni">
+                <a href="tel:+393347148149" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393347148149#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+ <!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Pintus Giovanni</span>
+            <div class="azioni">
+                <a href="tel:+393384623563" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393384623563#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Resta Gabriela</span>
+            <div class="azioni">
+                <a href="tel:+393331160264" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393331160264#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Resta Giovanni</span>
+            <div class="azioni">
+                <a href="tel:+393312105526" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393312105526#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Rizzolo Angelo</span>
+            <div class="azioni">
+                <a href="tel:+393398756352" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393398756352#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Rizzolo Mirella</span>
+            <div class="azioni">
+                <a href="tel:+393791231936" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393791231936#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+ <!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Segatori Massimo</span>
+            <div class="azioni">
+                <a href="tel:+393477180513" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393477180513#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Segatori Wanessa</span>
+            <div class="azioni">
+                <a href="tel:+393490580855" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393490580855#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Silico Gregory</span>
+            <div class="azioni">
+                <a href="tel:+393394794387" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393394794387#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>    
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Spanu Isidoro</span>
+            <div class="azioni">
+                <a href="tel:+393297562613" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393297562613#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Taras Micol</span>
+            <div class="azioni">
+                <a href="tel:+393331018292" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393331018292#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Taras Robin</span>
+            <div class="azioni">
+                <a href="tel:+393484952315" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393484952315#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+ 
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Usai Annalisa</span>
+            <div class="azioni">
+                <a href="tel:+393335323151" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393335323151#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Zippi Gabriele</span>
+            <div class="azioni">
+                <a href="tel:+393895111153" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393895111153#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Zippi Giada</span>
+            <div class="azioni">
+                <a href="tel:+393453434509" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393453434509#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Zippi Gianni</span>
+            <div class="azioni">
+                <a href="tel:+393518136930" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393518136930#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Zippi Paola</span>
+            <div class="azioni">
+                <a href="tel:+393923602502" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393923602502#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Contatto -->
+        <div class="contatto">
+            <span class="nome">Zippi Ruben</span>
+            <div class="azioni">
+                <a href="tel:+393488367513" class="btn btn-tel">
+                    <i class="fa-solid fa-phone"></i> Chiama
+                </a>
+                <a href="intent://send?phone=393488367513#Intent;scheme=whatsapp;package=com.whatsapp;end" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        function aggiornaContatore() {
+            let contatti = document.getElementsByClassName('contatto');
+            let visibili = 0;
+            for (let i = 0; i < contatti.length; i++) {
+                if (contatti[i].style.display !== "none") {
+                    visibili++;
+                }
+            }
+            document.getElementById('numeroContatti').innerText = visibili;
+        }
+
+        function filtraContatti() {
+            let input = document.getElementById('inputRicerca').value.toLowerCase();
+            let contatti = document.getElementsByClassName('contatto');
+
+            for (let i = 0; i < contatti.length; i++) {
+                let nomeContatto = contatti[i].getElementsByClassName('nome')[0].innerText.toLowerCase();
+                
+                if (nomeContatto.includes(input)) {
+                    contatti[i].style.display = "";
+                } else {
+                    contatti[i].style.display = "none";
+                }
+            }
+            aggiornaContatore();
+        }
+
+        window.onload = aggiornaContatore;
+    </script>
+
+</body>
+</html>
